@@ -1,0 +1,92 @@
+---
+title: "LP vs VAR: Different Methods, Similar Objects, Different Trade-offs"
+date: 2026-12-3
+tags: [econometrics, ARDL, integration,  cointegration,  stationarity, UECM, ECM]
+slug: ARDL
+---
+
+In my last post, a few weeks ago, I introduced local projections as a way of estimating impulse responses directly, horizon by horizon. Instead of estimating a full dynamic system and deriving the response path from that system, local projections run a separate regression for each horizon.
+
+In applied work, local projections and VARs are sometimes presented as competing approaches that estimate fundamentally different things. That is not usually the right way to think about them. In many settings both methods aim to estimate the same object: the response of a variable over time to an identified shock. What differs is how that response is estimated.
+
+Suppose we want to know how output responds to a monetary policy shock. The object of interest is the sequence
+$$
+    \beta_0,\beta_1,\beta_2,\ldots,\beta_H,
+$$
+where $\beta_h$ measures the response $h$ periods after the shock.
+
+A VAR estimates this sequence indirectly. It specifies a dynamic system for the variables and derives the impulse response from that system.
+
+A local projection estimates the sequence directly. For each horizon hh, it runs a regression such as
+$$y_{t+h}=a_h+\beta_h s_t+\Gamma_h W_t+u_{t+h},$$
+where $s_t$ is the identified shock and $W_t$ contains controls.
+
+The central difference is therefore not the object being estimated but the amount of dynamic structure imposed during estimation.
+
+A VAR imposes a coherent link across horizons. Responses at different horizons are linked through the same set of autoregressive coefficients. If this dynamic specification is approximately correct, the resulting impulse responses can be estimated efficiently and often appear smooth and precise.
+
+The cost is that mistakes in the dynamic specification can affect the entire response path. An incorrect lag structure, omitted variables, nonlinear dynamics, or regime changes may distort the estimated impulse responses.
+
+Local projections take the opposite approach. Because each horizon is estimated separately, they place fewer restrictions on the dynamics. This makes them particularly attractive when the researcher does not trust a compact linear VAR to capture the true adjustment process.
+
+The flexibility of local projections also makes it easy to study nonlinearities, state dependence, regime changes, and externally identified shocks.
+
+The trade-off is efficiency. Since each horizon is estimated separately, local projection estimates are often noisier, especially at long horizons where confidence intervals can become wide.
+
+VARs tend to have lower variance when their dynamic restrictions are approximately correct; local projections tend to be more robust when those restrictions are wrong.
+
+For this reason empirical researchers often treat the two methods as complements rather than substitutes. Using one as the baseline specification and the other as a robustness check can reveal how sensitive results are to assumptions about dynamic structure.
+
+Identification is a separate issue.
+
+The choice between VARs and local projections is distinct from the problem of identifying causal shocks.
+
+A reduced-form VAR residual is generally a mixture of underlying disturbances. To interpret it as a structural shock, additional identifying assumptions are required, such as recursive ordering restrictions, sign restrictions, external instruments, narrative approaches, or long-run restrictions.
+
+The same principle applies to local projections. The shock variable $s_t$ must already have a credible causal interpretation. Estimating responses horizon by horizon does not solve the identification problem.
+
+Identification tells us what the shock is. VARs and local projections determine how the response to that shock is estimated.
+
+Non-stationarity matters. The interpretation of impulse responses depends on the stochastic properties of the data.
+
+With integrated variables, responses in levels, differences, and cumulative levels are different objects. A shock to a first difference may imply a permanent shift in the level. If the model is estimated in differences but the quantity of interest is the level, responses must be accumulated appropriately.
+
+When variables are cointegrated, long-run equilibrium relationships should be respected, whether through a VECM framework or through equivalent error-correction terms in local projections.
+
+For this reason, impulse-response analysis should always state clearly whether the reported response refers to a level, a difference, a growth rate, or a cumulative level.
+
+VAR impulse responses often appear smoother than local-projection responses. This should not be interpreted automatically as evidence that they are more reliable.
+
+Smoothness is partly a consequence of the dynamic restrictions imposed by the VAR. If those restrictions are appropriate, smoothness can improve estimation. If they are not, smoothness may conceal misspecification.
+
+Conversely, a jagged local-projection response may simply reflect sampling uncertainty, particularly at longer horizons.
+
+The relevant question is therefore not which graph looks better, but which assumptions are more credible and how much uncertainty surrounds the estimated response path.
+
+When would I use each method?
+
+I would lean toward a VAR when:
+
+- the variables form a reasonably stable joint system;
+- feedback among variables is central to the question;
+- the sample is sufficiently large relative to the number of parameters; and
+- the dynamic restrictions appear economically plausible.
+
+Examples include systems involving monetary policy, output, inflation, exchange rates, interest rates, or financial conditions, where the interactions among variables are themselves of interest.
+
+If the variables are integrated and cointegrated, I would generally think in terms of a VECM rather than a VAR in differences, since the error-correction mechanism is part of the economic structure.
+
+I would lean toward local projections when:
+- the shock is identified outside the dynamic model;
+- the primary interest lies in the response of one outcome variable;
+- nonlinearities or state dependence are important; or
+- I do not trust a small linear VAR to represent the underlying dynamics.
+
+Questions involving recessions versus expansions, high versus low financial stress, or policy regime shifts are often natural applications for local projections.
+
+
+To summarise. VARs and local projections are best viewed as alternative estimators of the same dynamic object. VARs gain efficiency by imposing dynamic structure; local projections gain robustness by imposing less of it.
+
+Neither method solves the identification problem, and neither eliminates the need to think carefully about integration, cointegration, and statistical inference.
+
+The important question is therefore not whether VARs or local projections are universally superior. It is whether the assumptions underlying a particular application are credible enough to justify the estimator being used.
