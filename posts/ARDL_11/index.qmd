@@ -1,6 +1,6 @@
 ---
 title: "LP vs VAR: Different Methods, Similar Objects, Different Trade-offs"
-date: 2026-12-3
+date: 2026-12-6
 tags: [econometrics, ARDL, integration,  cointegration,  stationarity, UECM, ECM]
 slug: ARDL
 ---
