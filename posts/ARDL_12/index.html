@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-19">
+
+<title>Identification for Dynamic Effects: External Instruments and “As‑If” Shocks – Giovanni Forchini</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-63e7a854017263345a3a2d3fb76106c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EW8G9TEY50"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-EW8G9TEY50', { 'anonymize_ip': true});
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Giovanni Forchini</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../bio.html"> 
+<span class="menu-text">Short CV</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://www.linkedin.com/in/giovanni-forchini-77452794/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
+    <a href="https://twitter.com/gforchini" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-twitter"></i></a>
+    <a href="https://github.com/gforchini" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Identification for Dynamic Effects: External Instruments and “As‑If” Shocks</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 19, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In the last few posts, I discussed ARDL dynamic multipliers, VAR impulse responses, VECM impulse responses, and local projections. All of them produce something that looks similar on a graph: a response over horizons. Output rises for a few periods after a shock. Inflation falls slowly. A financial variable jumps and then mean‑reverts.</p>
+<p>But there is a danger in these graphs. They may look causal even when they are not.</p>
+<p>A line labelled “response of <span class="math inline">\(y\)</span> to a shock in <span class="math inline">\(x\)</span>” can hide the hardest part of the analysis: what exactly is the shock? Is it genuinely exogenous? Is it a surprise? Is it policy-driven? Is it contaminated by other shocks? Is it identified by timing assumptions, sign restrictions, institutional rules, or an external instrument?</p>
+<p>This final post in the series is about this missing layer.</p>
+<p>A VAR can trace how variables move after a disturbance. A local projection can estimate the response at each horizon. An ARDL can compute a dynamic multiplier after a change in a regressor.</p>
+<p>But none of these methods, by itself, tells us whether the movement we are studying is a causal shock.</p>
+<p>Take a simple local projection: <span class="math display">\[
+y_{t+h} = a_h + \beta_h s_t + \Gamma_h W_t + u_{t+h}.
+\]</span> The coefficient <span class="math inline">\(\beta_h\)</span> is the response at horizon <span class="math inline">\(h\)</span> to <span class="math inline">\(s_t\)</span>. But the interpretation depends entirely on what <span class="math inline">\(s_t\)</span> is.</p>
+<p>If <span class="math inline">\(s_t\)</span> is an identified monetary policy shock, <span class="math inline">\(\beta_h\)</span> may be a causal response to monetary policy. If <span class="math inline">\(s_t\)</span> is simply the change in the policy rate, then <span class="math inline">\(\beta_h\)</span> likely mixes policy actions with the conditions that caused policymakers to act. In that case, the response is not a clean causal effect of policy. It is a dynamic association between the policy rate and the outcome.</p>
+<p>The same applies in a VAR. A reduced-form residual is not automatically a structural shock. It is the part of a variable not predicted by its lagged values and the lagged values of the other variables in the system. That residual may contain several economic shocks at once. Calling it “the monetary shock”, “the fiscal shock”, or “the demand shock” requires an identification argument.</p>
+<p>This distinction is basic, but it is often hidden behind the elegance of impulse-response graphs.</p>
+<p>Traditionally, VAR identification often came from restrictions imposed inside the model. A recursive, or Cholesky, identification assumes an ordering of variables. Variables earlier in the ordering can affect variables later in the ordering within the same period, but not the reverse. This is a timing assumption. It may be reasonable in monthly data for some financial variables; it may be much less reasonable in quarterly macro data where everything reacts within the quarter.</p>
+<p>Other approaches use sign restrictions. A monetary tightening, for example, might be defined as a shock that raises the interest rate and lowers output and prices over some horizon. Long-run restrictions identify shocks by assuming that some shocks have no permanent effect on some variables. Narrative restrictions use historical information about particular events.</p>
+<p>All of these approaches can be useful. But they identify shocks using assumptions placed on the system itself: timing, signs, long-run behaviour, or historical interpretation.</p>
+<p>External instruments take another route.</p>
+<p>An external instrument is a variable outside the VAR or local projection system that isolates a piece of variation in the shock we care about.</p>
+<p>The instrument must do two things.</p>
+<p>First, it must be relevant. It must be correlated with the structural shock of interest. If it barely moves the shock, it cannot identify the impulse response.</p>
+<p>Second, it must be exogenous. It must be uncorrelated with the other structural shocks that affect the outcome. In plain language, it should pick up the shock we want and not the shocks we do not want.</p>
+<p>This is the time-series analogue of instrumental variables logic. We use an external source of variation to isolate the part of the movement in <span class="math inline">\(x_t\)</span> that behaves as if it were randomly assigned with respect to the other shocks hitting the system.</p>
+<p>This is why external instruments fit naturally into the broader theme of this blog. They are another version of the “as‑if” idea. We cannot randomly assign macroeconomic shocks. But sometimes institutional timing, high-frequency surprises, policy announcements, narrative records, or quasi-random rules give us variation that is plausibly as-if exogenous.</p>
+<p>The local projection version is conceptually straightforward. Suppose <span class="math inline">\(s_t\)</span> is the shock-like variable whose dynamic effect we want, but it may be endogenous. Let <span class="math inline">\(z_t\)</span> be an external instrument.</p>
+<p>At each horizon <span class="math inline">\(h\)</span>, we can estimate a two-stage relationship. In words:</p>
+<ol type="1">
+<li>Use <span class="math inline">\(z_t\)</span> to isolate the exogenous part of <span class="math inline">\(s_t\)</span>.</li>
+<li>Estimate the response of <span class="math inline">\(y_{t+h}\)</span> to that exogenous part.</li>
+</ol>
+<p>Schematically: <span class="math display">\[
+s_t = \pi z_t + \Pi W_t + v_t,
+\]</span> and then <span class="math display">\[
+y_{t+h} = a_h + \beta_h \widehat{s}_t + \Gamma_h W_t + u_{t+h}.
+\]</span></p>
+<p>The coefficient <span class="math inline">\(\beta_h\)</span> is then interpreted as the response at horizon <span class="math inline">\(h\)</span> to the component of <span class="math inline">\(s_t\)</span> shifted by the instrument.</p>
+<p>Of course, writing these equations does not prove anything. The credibility comes from the story that <span class="math inline">\(z_t\)</span> moves <span class="math inline">\(s_t\)</span> and does not move <span class="math inline">\(y\)</span> through other channels.</p>
+<p>Identification is not created by the estimator. It is created by the instrument and the assumptions behind it.</p>
+<p>In a VAR, external instruments are often used in what is called a proxy SVAR. The idea is similar. Estimate the reduced-form VAR, obtain residuals, and then use the external instrument to identify which linear combination of those residuals corresponds to the structural shock of interest.</p>
+<p>The instrument is not necessarily included as an endogenous variable in the VAR. It is used as a proxy for the structural shock.</p>
+<p>The same relevance and exogeneity conditions appear. The instrument must be correlated with the target structural shock and uncorrelated with the other structural shocks. If those conditions are credible, the proxy helps recover the impulse responses to the shock of interest.</p>
+<p>The advantage is that the dynamic propagation is still modelled jointly through the VAR, while identification comes from an outside source of variation rather than from a recursive ordering or sign pattern.</p>
+<p>Although external instruments are often discussed in VAR and local-projection settings, the principle applies to ARDL interpretations as well.</p>
+<p>Recall the ARDL dynamic multiplier: <span class="math display">\[
+y_t = c + \sum_i \phi_i y_{t-i} + \sum_j \theta_j x_{t-j} + u_t.
+\]</span></p>
+<p>This model can trace the conditional response of <span class="math inline">\(y\)</span> to a specified path for <span class="math inline">\(x\)</span>. But if <span class="math inline">\(x\)</span> is endogenous, the multiplier is not automatically causal. If <span class="math inline">\(x\)</span> reacts to expected future <span class="math inline">\(y\)</span>, or if both <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are driven by omitted shocks, the dynamic multiplier mixes causality with feedback and common causes.</p>
+<p>An external instrument for <span class="math inline">\(x\)</span> can help, but then the model becomes an IV dynamic model, and the interpretation shifts. You are no longer asking about all variation in <span class="math inline">\(x\)</span>. You are asking about the variation in <span class="math inline">\(x\)</span> induced by the instrument.</p>
+<p>That is a more credible causal contrast, but also a more local one.</p>
+<p>The phrase “external instrument” can make identification sound technical. But the underlying issue is the same one we saw in the earlier “as‑if” posts: what mechanism generated the variation?</p>
+<p>A good shock is not merely a large movement in a variable. A recession is not automatically a demand shock. A policy-rate increase is not automatically a monetary shock. A drop in government spending is not automatically fiscal consolidation. The shock must be separated from the reasons it occurred and from the other disturbances arriving at the same time.</p>
+<p>High-frequency monetary surprises are attractive because they use a narrow window around policy announcements. The identifying idea is that, within that short window, movements in asset prices mainly reflect unexpected policy news rather than slower-moving macroeconomic fundamentals. Narrative fiscal shocks are attractive because they use historical records to separate policy actions driven by long-run objectives from those responding to current output. Weather shocks, commodity supply disruptions, draft lotteries, institutional thresholds, and administrative timing can all play similar roles in different contexts.</p>
+<p>Each case is different. The question is always: Why does this variation behave as if it were exogenous to the other forces moving the outcome?</p>
+<p>If you cannot answer that, the word “shock” is doing too much work.</p>
+<p>External instruments usually identify responses to a particular kind of variation. This is another place where students and some researchers overclaim.</p>
+<p>If the instrument captures monetary surprises around policy announcements, the response is the response to that type of monetary news, at that frequency, in that institutional context. It is not necessarily the response to every possible monetary policy change.</p>
+<p>If an instrument shifts energy prices through supply disruptions, the estimated response is tied to that source of energy-price variation. Demand-driven price increases may have different effects.</p>
+<p>If an instrument moves treatment only for marginal units, the effect is local to those units or episodes affected by the instrument.</p>
+<p>This is not a defect. It is the price of credible identification. A well-identified local response is often more useful than a vague global response with no credible shock behind it.</p>
+<p>But what can go wrong?</p>
+<p>The first failure is a weak instrument. If the instrument barely moves the target shock, the resulting impulse responses are fragile. They may be imprecise, unstable, and sensitive to small violations of the exclusion assumption.</p>
+<p>The second failure is contamination. The instrument may pick up more than one shock. A high-frequency surprise around an announcement may contain both policy news and information about the central bank’s view of the economy. A narrative fiscal shock may still respond to expected future conditions. A commodity-supply instrument may also affect confidence, trade conditions, or inflation expectations directly.</p>
+<p>The third failure is timing. The instrument must line up with the shock and the outcome horizon. If the timing is wrong, the supposed shock may already be anticipated or partially absorbed before the measured date.</p>
+<p>The fourth failure is transformation. If the variables are I(1), if outcomes are in growth rates, or if responses are cumulative, the interpretation of the impulse response depends on whether you are plotting levels, changes, or cumulated changes. Identification does not solve the integration problem.</p>
+<p>This series began with a simple worry: students often say “ARDL allows I(0) and I(1)” as if that one sentence settles the model. It does not. The history of ARDL shows why. ARDL began as dynamic specification. I(1) variables forced the literature to confront stochastic trends, cointegration, and error correction. Bounds testing helped with uncertain integration orders, but it did not remove the need to understand the levels block. Dynamic multipliers then reminded us that ARDL is about paths, not only long-run coefficients. VARs, VECMs, and local projections broadened the language of dynamic responses. External instruments finally bring the causal question back to centre stage.</p>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/gforchini\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
