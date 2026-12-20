@@ -37,3 +37,12 @@ renv/staging/
 
 /.quarto/
 **/*.quarto_ipynb
+
+.html
+*.html
+.DS_Store
+
+.Rproj
+
+ site_libs/
+
